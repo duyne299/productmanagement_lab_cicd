@@ -53,13 +53,6 @@ jobs:
     needs: build
     
     steps:
-      - name: Test sudo permissions
-        run: |
-          whoami
-          sudo -n /usr/bin/systemctl daemon-reload
-          echo "daemon-reload SUCCESS"
-          sudo -n /usr/bin/systemctl status product-app --no-pager
-     
       - name: Reload and restart Product App
         run: |
           sudo -n /usr/bin/systemctl daemon-reload

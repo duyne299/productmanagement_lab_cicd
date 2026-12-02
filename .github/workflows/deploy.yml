@@ -53,7 +53,7 @@ jobs:
     needs: build
     
     steps:
-      - name: Restart product-app service
+      - name: Reload and restart Product App
         run: |
           sudo -n /usr/bin/systemctl daemon-reload
           sudo -n /usr/bin/systemctl restart product-app

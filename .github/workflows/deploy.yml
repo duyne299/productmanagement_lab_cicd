@@ -55,6 +55,6 @@ jobs:
     steps:
       - name: Restart product-app service
         run: |
-          sudo -n systemctl daemon-reload
-          sudo -n systemctl restart product-app
-          sudo -n systemctl status product-app --no-pager
+          sudo -n /usr/bin/systemctl daemon-reload
+          sudo -n /usr/bin/systemctl restart product-app
+          sudo -n /usr/bin/systemctl status product-app --no-pager

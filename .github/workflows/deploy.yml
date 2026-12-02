@@ -53,6 +53,12 @@ jobs:
     needs: build
     
     steps:
+      - name: Debug Runner permissions
+        run: |
+          whoami
+          id
+          sudo -n -l
+          sudo -n /usr/bin/systemctl daemon-reload
       - name: Reload and restart Product App
         run: |
           sudo -n /usr/bin/systemctl daemon-reload

@@ -44,8 +44,8 @@ jobs:
       - name: Copy jar to run directory
         run: |
           cp ${{ github.workspace }}/target/*.jar \
-             /home/ubuntu/product_project/product_source/product-management.jar
-          chown ubuntu:ubuntu /home/ubuntu/product_project/product_source/product-management.jar
+             /home/ubutun/product_project/product_source/product-management.jar
+          chown ubuntu:ubutun /home/ubutun/product_project/product_source/product-management.jar
 
   deploy:
     name: Deploy Project

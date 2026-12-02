@@ -1,4 +1,3 @@
-
 name: CI Build Spring Boot App
 
 on:
@@ -11,7 +10,7 @@ jobs:
   build:
     name: Build and Copy Jar
     runs-on: self-hosted
-
+     
     steps:
       - name: Checkout source
         uses: actions/checkout@v3
@@ -45,6 +44,17 @@ jobs:
       - name: Copy jar to run directory
         run: |
           cp ${{ github.workspace }}/target/*.jar \
-             /home/ubutun/product_project/product_source/product-management.jar
-          chown ubutun:ubutun /home/ubutun/product_project/product_source/product-management.jar
+             /home/ubuntu/product_project/product_source/product-management.jar
+          chown ubuntu:ubuntu /home/ubuntu/product_project/product_source/product-management.jar
 
+  deploy:
+    name: Deploy Project
+    runs-on: self-hosted
+    needs: build
+    
+    steps:
+      - name: Restart product-app service
+        run: |
+          sudo systemctl daemon-reload
+          sudo systemctl restart product-app
+          sudo systemctl status product-app --no-pager

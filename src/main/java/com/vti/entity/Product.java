@@ -12,7 +12,7 @@ import javax.persistence.ManyToOne;
 import javax.persistence.Table;
 
 @Entity
-@Table(name = "Product", catalog = "ProductManagement")
+@Table(name = "Product", catalog = "productmanagement")
 public class Product implements Serializable {
 	@Column(name = "ProductId")
 	@Id

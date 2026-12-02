@@ -63,5 +63,9 @@ jobs:
       - name: Reload and restart Product App
         run: |
           sudo -n /usr/bin/systemctl daemon-reload
+          echo "daemon-reload SUCCESS"
+
           sudo -n /usr/bin/systemctl restart product-app
-          sudo -n /usr/bin/systemctl status product-app --no-pager
+          echo "restart SUCCESS"
+
+          sudo -n /usr/bin/systemctl status product-app
